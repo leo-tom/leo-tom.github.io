@@ -351,7 +351,7 @@ function updateMotion() {
 }
 
 function warnReducedMotion() {
-    window.alert('「視差効果を減らす」設定が有効なため、アニメーションは表示されません。ベクトルは移動後の位置に表示されます。\n\nAnimation is disabled because your device is set to reduce motion. Vectors are shown at their final positions.');
+    window.alert('Animation is disabled because your device is set to reduce motion. Vectors are shown at their final positions.\n\n「視差効果を減らす」設定が有効なため、アニメーションは表示されません。ベクトルは移動後の位置に表示されます。');
 }
 
 const animationToggle = document.getElementById('toggle-animation');
