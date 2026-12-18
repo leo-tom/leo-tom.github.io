@@ -1,1 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>D4 Root System Generation Visualizer</title>
+	<link rel="stylesheet" href="stylesheet.css">
+	<script>
+		window.MathJax = {
+			tex: { inlineMath: [['\\(', '\\)']] },
+			options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+		};
+	</script>
+	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<main class="page">
+        
+		<section class="visualization" aria-label="2次元ベクトルの可視化">
+			<div class="panel-header">
+				<div>
+					<p class="panel-label">D4 Root System Generation Visualizer<span> </span></p>
+				</div>
+				<div class="view-toggles" aria-label="Visualization options">
+					<button id="toggle-animation" type="button" aria-pressed="true">Animation: On</button>
+					<button id="toggle-vector-labels" type="button" aria-pressed="true">Vector Labels: On</button>
+				</div>
+			</div>
 
+			<div class="graph-wrap">
+				<svg id="graph" viewBox="0 0 600 400" role="group" aria-labelledby="graph-title graph-description">
+					<title id="graph-title">2次元ベクトルの遷移</title>
+					<desc id="graph-description">複数のベクトルを線形補間します。ベクトルにカーソルを合わせるか、Tabキーで選択すると4次元座標を確認できます。</desc>
+					<defs id="markers"></defs>
+					<g id="grid"></g>
+					<g id="axes"></g>
+					<g id="guides"></g>
+					<g id="vector-labels"></g>
+					<g id="vectors"></g>
+					<circle id="origin" class="origin" r="3.5"></circle>
+				</svg>
+				<div id="vector-tooltip" class="vector-tooltip" role="tooltip" hidden></div>
+			</div>
+
+			<div class="panel-footer">
+				<p class="footer-heading">Root System: <span> /  Click a root vector to generate reflections</span></p>
+				<div id="vector-values" class="vector-values"></div>
+                <div class="vector-controls">
+					<button id="simple-roots" type="button">Simple Roots</button>
+					<button id="generate-negative-vectors" type="button">Generate Negative Vectors</button>
+				</div>
+				<article class="root-system-explanation">
+					<h2>Generating a Root System by Reflections<span class="explanation-japanese">　鏡映を使ったルート系の生成</span></h2>
+					<p>A root system can be generated from its simple roots by repeatedly reflecting roots across the hyperplanes perpendicular to them.</p>
+					<p class="explanation-japanese">ルート系は、単純ルートを出発点として、ルートに関する鏡映を繰り返すことで生成できます。</p>
+					<p>The reflection of a vector \(\beta\) across the hyperplane perpendicular to a root \(\alpha\) is given by:</p>
+					<p class="explanation-japanese">ルート \(\alpha\) の超平面に関するベクトル \(\beta\) の鏡映は、次の式で計算します。</p>
+					<div class="math-formula">\[s_{\alpha}(\beta)=\beta-2\frac{\langle\beta,\alpha\rangle}{\langle\alpha,\alpha\rangle}\alpha\]</div>
+					<p>Click a displayed root name to use it as \(\alpha\) and reflect each current vector \(\beta\). The resulting roots are added to the set; repeated reflections expand the root system. Existing roots are not added again.</p>
+					<p class="explanation-japanese">この可視化では、表示中のルート名をクリックすると、そのルートを \(\alpha\) として、現在の各ベクトル \(\beta\) を鏡映します。得られたベクトルを追加し、必要な鏡映を続けていくことでルート系を広げます。すでにあるルートと一致するものは重複して追加しません。</p>
+					<p>There are 24 roots in the \(D_4\) root system. The convex hull of the \(D_4\) root system forms a 4-dimensional polytope known as the 24-cell.</p>
+					<p class="explanation-japanese">\(D_4\) ルート系には24本のルートがあります。\(D_4\) ルート系の凸包は、24胞体というエキゾチックな4次元多胞体を形成します。</p>
+					
+                    <br>
+                    <p class="root-system-note"><strong>Simple Roots</strong> resets the display to the simple roots. <strong>Generate Negative Vectors</strong> adds the negative of each root, obtained by reflecting the root across its own perpendicular hyperplane.</p>
+					<p class="root-system-note explanation-japanese"><strong>Simple Roots</strong> で単純ルートに初期化できます。<strong>Generate Negative Vectors</strong> で各ルートの負も加えます。負は、そのルート自身に関する鏡映で得られます。</p>
+
+				</article>
+				
+			</div>
+		</section>
+		
+        
+	</main>
+</body>
+</html>
