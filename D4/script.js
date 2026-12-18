@@ -320,7 +320,7 @@ function render(t) {
     updateTooltip();
 }
 
-// 動きを抑える設定の場合は始点を静止表示します。
+// 動きを抑える設定の場合は終点を静止表示します。
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 let animationEnabled = true;
 let animationElapsed = 0;
@@ -342,8 +342,16 @@ function animate(time) {
 function updateMotion() {
     cancelAnimationFrame(animationFrame);
     lastFrameTime = undefined;
-    if (!animationEnabled || motionPreference.matches) return;
+    if (motionPreference.matches) {
+        render(1);
+        return;
+    }
+    if (!animationEnabled) return;
     animationFrame = requestAnimationFrame(animate);
+}
+
+function warnReducedMotion() {
+    window.alert('「視差効果を減らす」設定が有効なため、アニメーションは表示されません。ベクトルは移動後の位置に表示されます。\n\nAnimation is disabled because your device is set to reduce motion. Vectors are shown at their final positions.');
 }
 
 const animationToggle = document.getElementById('toggle-animation');
@@ -416,5 +424,9 @@ function updateVectors(vector, duration = config.duration, hold_a = config.hold_
 initializeSimpleRoots();
 document.getElementById('simple-roots').addEventListener('click', initializeSimpleRoots);
 document.getElementById('generate-negative-vectors').addEventListener('click', generateRootSystem1);
-motionPreference.addEventListener('change', updateMotion);
+motionPreference.addEventListener('change', () => {
+    updateMotion();
+    if (motionPreference.matches) warnReducedMotion();
+});
 updateMotion();
+if (motionPreference.matches) warnReducedMotion();
