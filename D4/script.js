@@ -351,7 +351,7 @@ function updateMotion() {
 }
 
 function warnReducedMotion() {
-    window.alert('Animation is disabled because your device is set to reduce motion. Vectors are shown at their final positions.\n\n「視差効果を減らす」設定が有効なため、アニメーションは表示されません。ベクトルは移動後の位置に表示されます。');
+    window.alert('Animation is disabled because your device is set to reduce motion. Vectors are shown at their final positions. Open this page w/ your PC. That should fix it.\n\n「視差効果を減らす」設定が有効なため、アニメーションは表示されません。ベクトルは移動後の位置に表示されます。スマホじゃなくてPCで開いてくださいこのドパガキ野郎が');
 }
 
 const animationToggle = document.getElementById('toggle-animation');
